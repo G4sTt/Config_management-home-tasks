@@ -1,0 +1,15 @@
+start: declaration* value
+declaration: "(" /def(?![a-z])/ NAME value ")"
+?value: NUMBER -> number
+      | STRING -> string
+      | array
+      | expression
+array: "<<" [value ("," value)*] ">>"
+expression: "${" item+ "}"
+?item: value | NAME -> reference | OP -> operation
+OP.2: "+" | "-" | /chr\(\)/
+NAME: /[a-z]+/
+NUMBER: /\d+/
+STRING: /"(?:[^"\\\x00-\x1f]|\\(?:["\\\/bfnrt]|u[0-9a-fA-F]{4}))*"/
+%import common.WS
+%ignore WS
